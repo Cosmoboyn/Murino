@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Мурино</title>
+<title>Мурино: 30 дней — Online</title>
 <style>
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#07080b; color:#e5e7eb;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; user-select:none; }
@@ -12,8 +12,8 @@
   .layer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px; box-sizing:border-box; }
   .hidden { display:none !important; }
   .panel { background:rgba(10,11,14,0.94); border:1px solid #3f3f46; border-radius:10px; padding:18px; max-width:420px; width:100%; box-sizing:border-box; }
-  button { font:inherit; color:#fff; background:#7f1d1d; border:2px solid #dc2626; border-radius:6px; padding:10px 26px; font-size:18px; letter-spacing:1px; cursor:pointer; }
-  button:hover { background:#991b1b; }
+  button { font:inherit; color:#fff; background:#2b2b2b; border:2px solid #9a9a9a; border-radius:6px; padding:10px 26px; font-size:18px; letter-spacing:1px; cursor:pointer; }
+  button:hover { background:#3d3d3d; }
   button.small { font-size:13px; padding:5px 10px; background:#18181b; border-color:#52525b; }
   .bar { width:min(420px,90vw); height:12px; background:#27272a; border:1px solid #3f3f46; border-radius:6px; overflow:hidden; margin:8px 0; }
   .bar > div { height:100%; width:0; background:#b91c1c; transition:width .15s; }
@@ -47,20 +47,24 @@
   #main-menu { z-index:50; background:radial-gradient(ellipse at center,#17191d 0%,#050608 72%); overflow:hidden; }
   .menu-noise,.menu-scan { position:absolute; inset:0; pointer-events:none; }
   .menu-noise { opacity:.14; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E"); }
+  .menu-dots { position:absolute; inset:0; pointer-events:none; opacity:.13; background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.3px); background-size:6px 6px; animation:flick .21s steps(2) infinite; }
+  @keyframes flick { 0%{opacity:.13} 50%{opacity:.07} 100%{opacity:.15} }
+  #main-menu, #loading, #fullmap, #death, #dial, #pause, #settings { filter:grayscale(1) contrast(1.08); }
+  #pause .panel button { display:block; width:100%; margin-top:10px; }
   .menu-scan { opacity:.18; background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.12) 4px,transparent 5px); animation:scanmove 7s linear infinite; }
-  .menu-panel { position:relative; width:min(560px,94vw); padding:30px 34px 24px; box-sizing:border-box; border:1px solid #55585d; background:rgba(5,6,8,.88); box-shadow:0 0 55px #000,0 0 24px rgba(180,20,20,.13); text-align:left; }
+  .menu-panel { position:relative; width:min(560px,94vw); padding:30px 34px 24px; box-sizing:border-box; border:1px solid #55585d; background:rgba(5,6,8,.88); box-shadow:0 0 55px #000,0 0 24px rgba(255,255,255,.07); text-align:left; }
   .menu-kicker,.menu-sub,.menu-status,.menu-foot,.menu-label,.server-info { font-family:Consolas,monospace; letter-spacing:1.5px; color:#9b9da1; font-size:11px; }
-  .menu-title { position:relative; margin:16px 0 4px; font-size:clamp(29px,6vw,48px); letter-spacing:3px; text-shadow:2px 0 #a21c1c,-2px 0 #174b66; animation:glitch 4.5s infinite; }
-  .menu-sub { color:#a83b3b; margin-bottom:28px; }
+  .menu-title { position:relative; margin:16px 0 4px; font-size:clamp(29px,6vw,48px); letter-spacing:3px; text-shadow:2px 0 rgba(255,255,255,.38),-2px 0 rgba(0,0,0,.7); animation:glitch 4.5s infinite; }
+  .menu-sub { color:#b5b5b5; margin-bottom:28px; }
   .menu-label { display:block; margin-bottom:7px; }
   #player-name { width:100%; box-sizing:border-box; padding:12px; background:#101216; border:1px solid #55585d; color:#eee; font:16px Consolas,monospace; outline:none; }
   .mode-picker { display:flex; gap:8px; margin:14px 0; }
   .mode-choice { flex:1; font-size:12px; padding:9px 6px; background:#111318; border:1px solid #45484e; color:#aaa; }
-  .mode-choice.selected { border-color:#a33; color:#fff; background:#301012; }
+  .mode-choice.selected { border-color:#ddd; color:#fff; background:#2a2a2a; }
   .menu-play,.menu-secondary { display:block; width:100%; margin-top:12px; border-radius:0; font-family:Consolas,monospace; letter-spacing:3px; }
-  .menu-play { background:#741919; border-color:#b63b3b; }
+  .menu-play { background:#2b2b2b; border-color:#cfcfcf; }
   .menu-secondary { background:#171a1e; border-color:#696d73; font-size:14px; }
-  .server-info { padding:10px; border-left:2px solid #9c3030; line-height:1.8; margin-bottom:10px; }
+  .server-info { padding:10px; border-left:2px solid #cfcfcf; line-height:1.8; margin-bottom:10px; }
   .server-info b { color:#ddd; }
   .menu-status { margin-top:17px; color:#6f777d; }
   .menu-foot { border-top:1px solid #282b30; margin-top:20px; padding-top:12px; line-height:1.7; letter-spacing:.5px; }
@@ -79,7 +83,7 @@
 <div id="game"></div>
 
 <div id="main-menu" class="layer">
-  <div class="menu-noise"></div><div class="menu-scan"></div>
+  <div class="menu-noise"></div><div class="menu-scan"></div><div class="menu-dots"></div>
   <div class="menu-panel">
 
     <input id="player-name" maxlength="18" value="Игрок" autocomplete="off">
@@ -93,13 +97,21 @@
 </div>
 
 
+<div id="pause" class="layer hidden" style="background:rgba(0,0,0,.6); z-index:31;">
+  <div class="panel" style="max-width:340px;">
+    <b style="font-size:18px;">ПАУЗА</b>
+    <button class="menu-play" id="pause-resume">ВЕРНУТЬСЯ В ИГРУ</button>
+    <button class="menu-secondary" id="pause-settings">НАСТРОЙКИ</button>
+    <button class="menu-secondary" id="pause-menu">МЕНЮ</button>
+  </div>
+</div>
 <div id="loading" class="layer hidden" style="background:#07080b; z-index:40;">
-  <h1>МУРИНО:</h1>
-  <div class="muted" style="max-width:520px;">Остров Мурино на 20 км. Выживите месяц.</div>
+  <h1>МУРИНО: 30 ДНЕЙ</h1>
+  <div class="muted" style="max-width:520px;">Остров Мурино на 20 км. Серые панельки, подъезды с лестницами, парки, школы, сущности по ночам. Выживите месяц.</div>
   <div class="bar"><div id="load-bar"></div></div>
   <div id="load-text" class="muted">Подготовка...</div>
   <button id="start-btn" class="hidden" style="margin-top:14px;">ВОЙТИ В ГОРОД</button>
-  <div class="muted" style="margin-top:22px;"></div>
+  <div class="muted" style="margin-top:22px;">WASD — ходьба · Shift — бег · Space ×2 — прыжок · F — фонарь · R — батарейка · 1 — консервы · 2 — вода · M — карта · Esc — настройки</div>
 </div>
 
 <div id="settings" class="layer hidden" style="background:rgba(0,0,0,.8); z-index:30;">
@@ -110,6 +122,10 @@
     </div>
     <div class="row"><span>Дальность прорисовки</span><span id="dist-val">320 м</span></div>
     <input id="dist" type="range" min="200" max="700" step="20" value="320" />
+    <div class="row" style="margin-top:14px;"><span>Звук</span></div>
+    <select id="snd" style="margin-top:6px;"><option value="on" selected>Включён</option><option value="off">Выключен</option></select>
+    <div class="row" style="margin-top:14px;"><span>FPS</span><span id="set-fps">—</span></div>
+    <div class="row" style="margin-top:6px;"><span>Память игры (JS heap)</span><span id="set-mem">—</span></div>
     <div class="row" style="margin-top:14px;"><span>Качество</span></div>
     <select id="quality" style="margin-top:6px;">
       <option value="low">Низкое (быстро)</option>
@@ -998,6 +1014,8 @@ function pickCar(v) {
 function streetProps(LG, x0, z0, i, j) {
   const h = k => hash2(i, j, 200 + k);
   const key = i + ':' + j;
+  if (h(6) < 0.25) LG.cars.push({ id: key + ':bus', x: x0 - 3.4, z: z0 + 20 + h(7) * 60, yaw: 0, col: [0.95, 0.72, 0.12], bus: true });
+  for (let k = 0; k < 3; k++) if (hash2(i, j, 80 + k) < 0.5) LG.trees.push([x0 + 6.6, z0 + 14 + k * 33 + hash2(i, j, 90 + k) * 8]);
   if (h(0) < 0.5) LG.cars.push({ id: key + ':c0', x: x0 - 3.2, z: z0 + 15 + h(1) * 80, yaw: 0, col: pickCar(h(2)) });
   if (h(3) < 0.5) LG.cars.push({ id: key + ':c1', x: x0 + 15 + h(4) * 80, z: z0 - 3.2, yaw: Math.PI / 2, col: pickCar(h(5)) });
   if (h(6) < 0.6) { const zz = z0 + 10 + h(7) * 100; addSolid(LG, x0 - 7.6, x0 - 6.9, 0, 1.0, zz - 0.35, zz + 0.35, [0.2, 0.3, 0.2]); }
@@ -1028,7 +1046,7 @@ function streetExtra(LG, x0, z0, i, j) {
     addSolid(LG, x0 + 7.45, x0 + 7.55, 0, 2.4, z0 + 75, z0 + 75.1, C.fence);
     addDecor(LG, x0 + 7.3, x0 + 7.7, 1.9, 2.6, z0 + 75.1, z0 + 75.15, [0.15, 0.35, 0.75]);
   }
-  if (h(1) < 0.6) {
+  if (h(1) < 0.9) {
     const sx0 = x0 + 8.4, sx1 = x0 + 10.4, zs = z0 + 40 + h(2) * 20, ze = zs + 4;
     for (const [px, pz] of [[sx0, zs], [sx1, zs], [sx0, ze], [sx1, ze]]) addSolid(LG, px - 0.05, px + 0.05, 0, 2.6, pz - 0.05, pz + 0.05, C.fence);
     addDecor(LG, sx0 - 0.1, sx1 + 0.1, 2.6, 2.8, zs - 0.1, ze + 0.1, [0.3, 0.45, 0.6]);
@@ -1568,7 +1586,7 @@ function exitRide() {
 // качели-корабль: сиденье висит на подвесе; сесть можно с причала
 function pirateSeat(F) {
   const t = F.ps.t, p = F.pivot.position;
-  return [p.x, p.y - 5 * Math.cos(t), p.z - 5 * Math.sin(t)];
+  return [p.x, p.y - 3.4 * Math.cos(t), p.z - 3.4 * Math.sin(t)];
 }
 function nearestPirate() {
   let best = null, bd = 8;
@@ -1873,7 +1891,7 @@ function intCeilLamps(LG, x0, x1, z0, z1, y, dx, dz) {
   }
 }
 function schoolInterior(LG, x0, z0) {
-  const ix0 = x0 + 10.4, ix1 = x0 + 109.6, iz0 = z0 + 18.4, iz1 = z0 + 43.6, H = 9.6;
+  const ix0 = x0 + 10.4, ix1 = x0 + 109.6, iz0 = z0 + 18.4, iz1 = z0 + 43.6, H = 4.4, H2 = 9.6, F2 = 4.6;
   const zc = iz0 + 6.3;                       // стена коридора (классы в глубине)
   const NR = 5, pitch = (ix1 - ix0) / NR;     // пять классов в ряд
   addDecor(LG, ix0, ix1, 0.06, 0.08, iz0, iz1, [0.86, 0.86, 0.84]);   // пол школы: однотонный, без текстуры
@@ -1892,9 +1910,15 @@ function schoolInterior(LG, x0, z0) {
     cur = dc + 1;
   }
   if (ix1 > cur) addSolid(LG, cur, ix1, 0, H, zc, zc + 0.3, C.wall);
+  // таблички классов первого этажа, на стене между дверями
+  for (let k = 0; k < NR; k++) {
+    const dc = ix0 + pitch * (k + 0.5);
+    LG.signs.push({ text: 'Каб. 10' + (k + 1), x: dc - 2.6, y: 2.5, z: zc - 0.03, w: 1.6, h: 0.45, rot: Math.PI, col: '#1e3a5f' });
+  }
   // шкафчики в коридоре (кроме зоны входа)
   withWorld(LG, () => {
     for (let x = ix0 + 2; x < ix1 - 2; x += 2.6) {
+      if (x < ix0 + 5) continue;
       if (x > x0 + 48 && x < x0 + 64) continue;
       furn('wardrobe', x, x + 2, iz0 + 0.3, iz0 + 1.3, 0, 2.2, [0.3, 0.35, 0.42]);
     }
@@ -1916,6 +1940,49 @@ function schoolInterior(LG, x0, z0) {
         }
       }
     });
+  }
+  schoolFloor2(LG, ix0, ix1, iz0, iz1, zc, pitch, NR, H2, F2);
+}
+// второй этаж школы: перекрытие с проёмом под лестницу, классы, таблички
+function schoolFloor2(LG, ix0, ix1, iz0, iz1, zc, pitch, NR, H2, F2) {
+  const slabC = [0.8, 0.8, 0.78];
+  addSolid(LG, ix0 + 4.4, ix1, F2 - 0.2, F2, iz0, iz1, slabC);
+  addSolid(LG, ix0, ix0 + 4.4, F2 - 0.2, F2, iz0, iz0 + 0.6, slabC);
+  addSolid(LG, ix0, ix0 + 4.4, F2 - 0.2, F2, iz0 + 6.4, iz1, slabC);
+  addDecor(LG, ix0, ix1, F2, F2 + 0.02, iz0, iz1, [0.86, 0.86, 0.84]);
+  intCeilLamps(LG, ix0, ix1, iz0, iz1, H2 - 0.15, 9, 7);
+  for (let k = 1; k < NR; k++) {
+    const bx = ix0 + pitch * k;
+    addSolid(LG, bx - 0.15, bx + 0.15, F2, H2, zc + 0.3, iz1, C.wall);
+  }
+  let cur = ix0;
+  for (let k = 0; k < NR; k++) {
+    const dc = ix0 + pitch * (k + 0.5);
+    if (dc - 1 > cur) addSolid(LG, cur, dc - 1, F2, H2, zc, zc + 0.3, C.wall);
+    addDecor(LG, dc - 1, dc + 1, H2 - 1.6, H2, zc, zc + 0.3, DT.wood);
+    LG.signs.push({ text: 'Каб. 20' + (k + 1), x: dc - 2.6, y: F2 + 2.5, z: zc - 0.03, w: 1.6, h: 0.45, rot: Math.PI, col: '#1e3a5f' });
+    cur = dc + 1;
+  }
+  if (ix1 > cur) addSolid(LG, cur, ix1, F2, H2, zc, zc + 0.3, C.wall);
+  for (let k = 0; k < NR; k++) {
+    const L = ix0 + pitch * k, xc = L + pitch / 2;
+    const bxp = k === 0 ? ix0 + 0.04 : L + 0.15;
+    addDecor(LG, bxp, bxp + 0.04, F2 + 1.0, F2 + 2.6, zc + 4, zc + 12.5, MT([0.1, 0.28, 0.2], 'sheet'));
+    withWorld(LG, () => {
+      for (let zr = zc + 4; zr < iz1 - 3; zr += 3) {
+        for (const cx of [xc - 3.2, xc + 1.2]) {
+          furn('table', cx - 0.6, cx + 0.6, zr - 0.35, zr + 0.35, F2, F2 + 0.75, [0.62, 0.48, 0.32]);
+          furn('chair', cx - 0.3, cx + 0.3, zr + 0.5, zr + 1.1, F2, F2 + 0.45, [0.3, 0.38, 0.5]);
+        }
+      }
+    });
+  }
+  // лестница: пологий марш от коридора к проёму второго этажа
+  const sx0 = ix0 + 0.3, sx1 = ix0 + 4.1, za = iz0 + 0.6, zb = iz0 + 6.2;
+  LG.ramps.push({ x0: sx0, x1: sx1, z0: za, z1: zb, axisZ: true, lo: zb, hi: za, yLo: 0, yHi: F2, yB: 0 });
+  for (let k = 0; k < 8; k++) {
+    const top = F2 * (k + 1) / 8, sa = zb - (k + 1) * (zb - za) / 8, sb = zb - k * (zb - za) / 8;
+    addDecor(LG, sx0, sx1, 0, top, sa, sb, [0.6, 0.6, 0.58]);
   }
 }
 function officeInterior(LG, x0, z0) {
@@ -2074,6 +2141,19 @@ function genLot(i, j) {
     addDecor(LG, x0 + 8, x0 + 112, 0.06, 0.09, z0 + 58, z0 + 62, C.curb);
     addDecor(LG, x0 + 58, x0 + 62, 0.06, 0.09, z0 + 8, z0 + 112, C.curb);
     grassTufts(LG, x0 + 8, x0 + 112, z0 + 8, z0 + 112, i, j, 150, 300);
+    {
+      const fx = x0 + 35, fz = z0 + 35, sc = [0.72, 0.72, 0.7];
+      addSolid(LG, fx - 3.5, fx + 3.5, 0, 0.5, fz - 3.5, fz - 2.9, sc);
+      addSolid(LG, fx - 3.5, fx + 3.5, 0, 0.5, fz + 2.9, fz + 3.5, sc);
+      addSolid(LG, fx - 3.5, fx - 2.9, 0, 0.5, fz - 2.9, fz + 2.9, sc);
+      addSolid(LG, fx + 2.9, fx + 3.5, 0, 0.5, fz - 2.9, fz + 2.9, sc);
+      const fw = new THREE.Mesh(new THREE.CircleGeometry(2.9, 28), matWater);
+      fw.rotation.x = -Math.PI / 2; fw.position.set(fx, 0.3, fz); scene.add(fw); LG.extra.push(fw);
+      addDecor(LG, fx - 0.25, fx + 0.25, 0.3, 1.8, fz - 0.25, fz + 0.25, sc);
+      addDecor(LG, fx - 1.1, fx + 1.1, 1.8, 1.95, fz - 1.1, fz + 1.1, sc);
+      addDecor(LG, fx - 0.9, fx + 0.9, 1.95, 2.1, fz - 0.9, fz + 0.9, [0.1, 0.42, 0.58]);
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, jx = fx + Math.cos(a) * 1.6, jz = fz + Math.sin(a) * 1.6; addDecor(LG, jx - 0.06, jx + 0.06, 0.3, 1.2, jz - 0.06, jz + 0.06, [0.85, 0.93, 1]); }
+    }
     if (pointInPoly(x0 + 100, z0 + 30)) addWheel(LG, x0 + 100, z0 + 30);
     for (let k = 0; k < 80; k++) {
       const tx = x0 + 14 + hash2(i, j, 60 + k) * 92, tz = z0 + 14 + hash2(i, j, 80 + k) * 92;
@@ -2237,7 +2317,8 @@ function genLot(i, j) {
     for (let n = 0; n < 25; n++) { const col = [[0.9,0.15,0.2],[0.15,0.55,0.9],[0.95,0.7,0.12],[0.25,0.75,0.4],[0.7,0.25,0.8]][n%5]; const ax=x0+18+(n%5)*18, az=z0+55+Math.floor(n/5)*11; const ht=2.5+(n%4)*0.8; addSolid(LG,ax,ax+4,0,0.8,az,az+3,col); (LG.seatRides = LG.seatRides || []).push({ x: ax + 2, z: az + 1.5, y: 0.8 }); addDecor(LG,ax+1.7,ax+2.3,0.8,ht,az+1.2,az+1.8,C.metal); addDecor(LG,ax-0.3,ax+4.3,ht,ht+0.35,az-0.3,az+3.3,col); if(n%5===0) addWheel(LG,ax+2,az+5); }
     addSolid(LG, x0 + 14, x0 + 18, 0, 2.6, z0 + 14, z0 + 17, [0.9, 0.6, 0.2]);
     addDecor(LG, x0 + 13.8, x0 + 18.2, 2.6, 2.9, z0 + 13.8, z0 + 17.2, [0.85, 0.2, 0.2]);
-    const pts = [[20, 100, 8], [45, 104, 14], [62, 88, 6], [80, 104, 16], [104, 96, 9], [106, 70, 12], [92, 58, 5], [104, 36, 13], [98, 22, 8]];
+    const pts = [[20, 104, 8.3]];
+    for (let k = 0; k < 12; k++) { const a = 0.75 * Math.PI + k * Math.PI / 6; pts.push([58 + 36 * Math.cos(a), 56 + 46 * Math.sin(a), 7 + 4 * Math.sin(k * Math.PI / 3) + 2 * Math.cos(k * Math.PI / 2)]); }
     LG.funSpec = { px: x0 + 75, pz: z0 + 40, pts: pts.map(p => [x0 + p[0], z0 + p[1], p[2]]) };
     LG.funSpec.pts.forEach(p => addDecor(LG, p[0] - 0.3, p[0] + 0.3, 0, p[2], p[1] - 0.3, p[1] + 0.3, C.metal));
     addDecor(LG, x0 + 19.4, x0 + 20.6, 0, 46, z0 + 19.4, z0 + 20.6, [0.95, 0.25, 0.6]);
@@ -2659,28 +2740,31 @@ function addWheel(LG, cx, cz) {
   LG.wheels.push({ cx, cz });
 }
 function wheelMesh(cx, cz) {
-  const R = 12, HUB = 13.5;
+  const R = 12, HUB = 13.5, N = 18;
   const group = new THREE.Group();
   group.position.set(cx, HUB, cz);
   const mat = c => new THREE.MeshLambertMaterial({ color: new THREE.Color(c[0], c[1], c[2]), fog: true, side: THREE.DoubleSide });
-  const steel = mat(C.metal), red = mat([0.8, 0.2, 0.18]), blue = mat([0.2, 0.35, 0.7]);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.14, 6, 40), steel);
-  rim.rotation.y = Math.PI / 2;
-  group.add(rim);
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.9, 10), steel);
-  hub.rotation.z = Math.PI / 2;
-  group.add(hub);
+  const steel = mat(C.metal), dark = mat([0.3, 0.33, 0.38]), glass = mat([0.6, 0.85, 0.95]);
+  const cols = [mat([0.8, 0.2, 0.18]), mat([0.2, 0.35, 0.7]), mat([0.2, 0.6, 0.35])];
+  for (const ox of [-0.7, 0.7]) { const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.12, 6, 60), steel); rim.rotation.y = Math.PI / 2; rim.position.x = ox; group.add(rim); }
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 2.0, 12), dark); hub.rotation.z = Math.PI / 2; group.add(hub);
+  const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 3.0, 8), steel); axle.rotation.z = Math.PI / 2; group.add(axle);
+  const spokeGeo = new THREE.BoxGeometry(0.05, R, 0.05);
+  const cabGeo = new THREE.BoxGeometry(1.1, 0.9, 1.0), roofGeo = new THREE.BoxGeometry(1.25, 0.12, 1.15);
+  const winGeo = new THREE.BoxGeometry(0.85, 0.42, 0.03), pinGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.5, 6);
   const cabins = [];
-  for (let k = 0; k < 12; k++) {
-    const phi = k * Math.PI * 2 / 12;
+  for (let k = 0; k < N; k++) {
+    const phi = k * Math.PI * 2 / N;
     const piv = new THREE.Group();
     piv.rotation.x = -phi;
-    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.08, R, 0.08), steel);
-    spoke.position.set(0, -R / 2, 0);
-    piv.add(spoke);
+    for (const ox of [-0.7, 0.7]) { const sp = new THREE.Mesh(spokeGeo, steel); sp.position.set(ox, -R / 2, 0); piv.add(sp); }
     group.add(piv);
-    const cab = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 1.0), k % 2 ? red : blue);
+    const cab = new THREE.Group();
     cab.position.set(0, -R * Math.cos(phi), R * Math.sin(phi));
+    const body = new THREE.Mesh(cabGeo, cols[k % 3]); body.position.y = -0.5; cab.add(body);
+    const roof = new THREE.Mesh(roofGeo, steel); roof.position.y = 0.02; cab.add(roof);
+    for (const oz of [-0.51, 0.51]) { const w = new THREE.Mesh(winGeo, glass); w.position.set(0, -0.45, oz); cab.add(w); }
+    const pin = new THREE.Mesh(pinGeo, dark); pin.rotation.x = Math.PI / 2; cab.add(pin);
     group.add(cab);
     cabins.push(cab);
   }
@@ -2694,7 +2778,23 @@ function applyWheel(W) {
 // машины: одна модель для припаркованных и управляемых
 const CAR_S = 0.85;
 let carGeo = null;
-function carMesh(col) {
+function busMesh(col) {
+  const g = new THREE.Group();
+  const mat = c => new THREE.MeshLambertMaterial({ color: new THREE.Color(c[0], c[1], c[2]), fog: true });
+  const add = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; };
+  add(new THREE.BoxGeometry(2.5, 2.6, 8.4), col, 0, 1.5, 0);
+  add(new THREE.BoxGeometry(2.52, 0.9, 6.6), [0.12, 0.14, 0.18], 0, 2.1, 0);
+  add(new THREE.BoxGeometry(2.55, 0.12, 8.5), [0.9, 0.9, 0.9], 0, 2.9, 0);
+  add(new THREE.BoxGeometry(2.4, 0.3, 0.1), [0.12, 0.14, 0.18], 0, 2.7, -4.22);
+  add(new THREE.BoxGeometry(0.1, 0.5, 0.9), [0.1, 0.1, 0.1], 0, 0.8, 4.2);
+  for (const [x, z] of [[-1.1, -2.6], [1.1, -2.6], [-1.1, 2.6], [1.1, 2.6]]) {
+    const w = add(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 10), [0.05, 0.05, 0.05], x, 0.5, z);
+    w.rotation.z = Math.PI / 2;
+  }
+  return g;
+}
+function carMesh(col, bus) {
+  if (bus) return busMesh(col);
   if (!carGeo) carGeo = {
     body: new THREE.BoxGeometry(1.9, 0.75, 4.2),
     cab: new THREE.BoxGeometry(1.7, 0.6, 2.2),
@@ -2756,7 +2856,7 @@ function spawnCar(spec) {
   if (carEnt.has(spec.id)) return;
   if (!pointInPoly(spec.x, spec.z)) return;
   const c = { id: spec.id, x: spec.x, z: spec.z, yaw: spec.yaw, heading: spec.yaw, speed: 0, col: spec.col };
-  c.mesh = carMesh(spec.col);
+  c.mesh = carMesh(spec.col, spec.bus);
   c.mesh.position.set(c.x, 0, c.z);
   c.mesh.rotation.y = c.yaw;
   scene.add(c.mesh);
@@ -2980,22 +3080,72 @@ function loadLot(i, j) {
     LG.extra.push(m);
   });
   if (LG.funSpec) {
-    const F = { ps: { t: 0.25, w: 0 } };
+    const F = { ps: { t: 0, w: 0, amp: 0, clock: 0 } };
     const wood = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.42, 0.26, 0.14), fog: true, side: THREE.DoubleSide });
     const sailM = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.9, 0.88, 0.8), fog: true, side: THREE.DoubleSide });
     const steel = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.6, 0.64, 0.7), fog: true, side: THREE.DoubleSide });
     F.pivot = new THREE.Group();
     F.pivot.position.set(LG.funSpec.px, 11, LG.funSpec.pz);
-    const addP = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); F.pivot.add(m); };
-    addP(new THREE.BoxGeometry(3.2, 1.4, 9), wood, 0, -4, 0);
-    addP(new THREE.BoxGeometry(0.15, 5, 0.15), wood, 0, -1.5, 0);
-    addP(new THREE.BoxGeometry(2.4, 2.4, 0.05), sailM, 0, -2.4, 0);
-    addP(new THREE.BoxGeometry(0.12, 4, 0.12), steel, -1.4, -2, 0);
-    addP(new THREE.BoxGeometry(0.12, 4, 0.12), steel, 1.4, -2, 0);
+    const addP = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); F.pivot.add(m); return m; };
+    // корпус: сужается к носу и корме, нос приподнят, низ уже верха
+    const L = 9, HW = 1.6;
+    const hullGeo = (() => {
+      const g = new THREE.BoxGeometry(HW * 2, 1.6, L, 2, 1, 12);
+      const ps = g.attributes.position;
+      for (let k = 0; k < ps.count; k++) {
+        let x = ps.getX(k), y = ps.getY(k), z = ps.getZ(k);
+        const t = z / (L / 2);
+        x *= 1 - 0.5 * Math.pow(Math.abs(t), 2.2);
+        if (t > 0) y += 0.9 * Math.pow(t, 2.5);
+        if (y < 0) x *= 0.78;
+        ps.setXYZ(k, x, y, z);
+      }
+      g.computeVertexNormals();
+      return g;
+    })();
+    const dark = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.18, 0.12, 0.08), fog: true, side: THREE.DoubleSide });
+    const iron = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.2, 0.2, 0.22), fog: true });
+    const lampM = new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: true });
+    const flagM = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.1, 0.1, 0.1), fog: true, side: THREE.DoubleSide });
+    const addRope = (a, b) => {
+      const d = new THREE.Vector3().subVectors(b, a);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, d.length(), 0.03), iron);
+      m.position.copy(a).add(b).multiplyScalar(0.5);
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+      F.pivot.add(m);
+    };
+    addP(hullGeo, wood, 0, -4.2, 0);
+    addP(new THREE.BoxGeometry(HW * 1.8, 0.08, L * 0.84), wood, 0, -3.36, 0);
+    for (const sx of [-1, 1]) {
+      addP(new THREE.BoxGeometry(0.06, 0.06, L * 0.9), wood, sx * (HW - 0.05), -2.9, 0);
+      for (let z = -3.8; z <= 3.8; z += 0.9) addP(new THREE.BoxGeometry(0.05, 0.5, 0.05), wood, sx * (HW - 0.05), -3.1, z);
+      for (let z = -3.8; z <= 3.8; z += 1.6) addP(new THREE.BoxGeometry(0.1, 0.25, 0.1), dark, sx * 1.1, -3.45, z);
+      for (const z of [-2.2, -0.3, 1.6]) { addP(new THREE.CylinderGeometry(0.1, 0.1, 0.6, 8), iron, sx * (HW - 0.1), -3.7, z).rotation.z = Math.PI / 2; }
+    }
+    addP(new THREE.BoxGeometry(2.4, 0.9, 1.7), wood, 0, -2.85, -2.9);
+    addP(new THREE.BoxGeometry(2.7, 0.1, 2.0), dark, 0, -2.35, -2.9);
+    for (const sx of [-1, 1]) addP(new THREE.BoxGeometry(0.02, 0.45, 0.5), new THREE.MeshBasicMaterial({ color: 0x7fb8d8, fog: true }), sx * 1.21, -2.8, -2.9);
+    addP(new THREE.BoxGeometry(0.02, 0.45, 0.5), new THREE.MeshBasicMaterial({ color: 0x7fb8d8, fog: true }), 0, -2.8, -2.9 + 0.86);
+    addP(new THREE.CylinderGeometry(0.14, 0.14, 4.4, 8), wood, 0, -1.3, -0.9);
+    addP(new THREE.CylinderGeometry(0.11, 0.11, 4.0, 8), wood, 0, -1.5, 2.6);
+    addP(new THREE.BoxGeometry(3.1, 0.07, 0.07), wood, 0, 0.1, -0.9);
+    addP(new THREE.BoxGeometry(2.5, 0.07, 0.07), wood, 0, -0.6, 2.6);
+    addP(new THREE.PlaneGeometry(2.5, 2.2), sailM, 0, -0.9, -0.85).position.z = -0.85;
+    addP(new THREE.PlaneGeometry(2.1, 1.9), sailM, 0, -1.2, 2.62);
+    addP(new THREE.PlaneGeometry(0.7, 0.38), flagM, 0.35, 1.2, -0.9);
+    for (const z of [-2.2, -0.3, 1.6]) for (const sx of [-1, 1]) addP(new THREE.BoxGeometry(0.2, 0.2, 0.2), wood, sx * 0.9, -3.8, z);
+    for (const sx of [-1, 1]) addP(new THREE.SphereGeometry(0.1, 8, 6), lampM, sx * (HW - 0.1), -2.5, -3.6);
+    addP(new THREE.SphereGeometry(0.1, 8, 6), lampM, 0, -2.6, 3.9);
+    addRope(new THREE.Vector3(0, 0.8, -0.9), new THREE.Vector3(0, -3.2, 4.2));
+    addRope(new THREE.Vector3(0, 0.8, -0.9), new THREE.Vector3(0, -3.2, -4.2));
+    addRope(new THREE.Vector3(0, -0.6, 2.6), new THREE.Vector3(1.2, -3.0, 4.0));
+    addRope(new THREE.Vector3(0, -0.6, 2.6), new THREE.Vector3(-1.2, -3.0, 4.0));
+    addRope(new THREE.Vector3(1.2, -2.4, 3.9), new THREE.Vector3(-1.2, -2.4, 3.9));
+    for (const sx of [-1, 1]) addRope(new THREE.Vector3(sx * 1.4, -2.9, 0), new THREE.Vector3(0, 0.0, -0.9));
     scene.add(F.pivot); LG.extra.push(F.pivot);
     const pts3 = LG.funSpec.pts.map(p => new THREE.Vector3(p[0], p[2] + 1.0, p[1]));
-    F.curve = new THREE.CatmullRomCurve3(pts3);
-    const tube = new THREE.Mesh(new THREE.TubeGeometry(F.curve, 200, 0.14, 6, false), steel);
+    F.curve = new THREE.CatmullRomCurve3(pts3, true);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(F.curve, 400, 0.14, 6, true), steel);
     scene.add(tube); LG.extra.push(tube);
     const cartM = new THREE.MeshLambertMaterial({ color: new THREE.Color(0.85, 0.2, 0.2), fog: true });
     F.carts = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.6, 1.4), cartM); scene.add(m); LG.extra.push(m); return m; });
@@ -3529,15 +3679,15 @@ function checkFall() {
       const h = pl.airPeak - pl.y;
       pl.airPeak = null;
       if (h >= 0.6) sfxLand(h);
-      if (h >= 4) applyFall(h);
+      if (h >= 6) applyFall(h);
     }
   } else {
     pl.airPeak = pl.airPeak == null ? pl.y : Math.max(pl.airPeak, pl.y);
   }
 }
 function applyFall(h) {
-  if (h >= 7) { damageDeath('Вы разбились. Падение с ' + h.toFixed(1) + ' м.'); return; }
-  const n = h >= 6 ? 2 : 1;
+  if (h >= 18) { damageDeath('Вы разбились. Падение с ' + h.toFixed(1) + ' м.'); return; }
+  const n = h >= 13 ? 2 : 1;
   state.hearts -= n;
   showLog('Падение с ' + h.toFixed(1) + ' м: −' + n + ' сердце');
   if (state.hearts <= 0) damageDeath('Вы разбились при падении.');
@@ -3619,9 +3769,9 @@ function animateFun(dt) {
     if (LG.carousel) { LG.carousel.spin += 0.35 * dt; LG.carousel.grp.rotation.y = LG.carousel.spin; }
     const F = LG.funObj; if (!F) return;
     const ps = F.ps;
-    ps.w += (-(9.8 / 6) * Math.sin(ps.t) - 0.04 * ps.w + 0.7 * (ps.w >= 0 ? 1 : -1)) * dt;
-    ps.w = Math.max(-3.2, Math.min(3.2, ps.w));
-    ps.t += ps.w * dt;
+    ps.amp = Math.min(0.95, ps.amp + dt * 0.06);
+    ps.clock += dt;
+    ps.t = ps.amp * Math.sin(ps.clock * 0.9);
     F.pivot.rotation.x = ps.t;
     const now = performance.now() * 0.00004;
     F.carts.forEach((m, k) => {
@@ -3740,6 +3890,15 @@ function drawMinimap() {
 }
 
 let mapZoom = 1, mapPanX = 0, mapPanY = 0;
+let mapMarks = [];
+try { mapMarks = JSON.parse(localStorage.getItem('murino-marks') || '[]'); } catch (e) { mapMarks = []; }
+function saveMapMarks() { try { localStorage.setItem('murino-marks', JSON.stringify(mapMarks)); } catch (e) {} }
+function mapXform() {
+  const cv = $('fullcanvas'), rect = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  const Wd = Math.max(400, Math.floor(rect.width * dpr)), H = Math.max(300, Math.floor(rect.height * dpr));
+  const base = Math.min(Wd / mapCanvas.width, H / mapCanvas.height), k = base * mapZoom;
+  return { k, ox: (Wd - mapCanvas.width * k) / 2 + mapPanX * dpr, oy: (H - mapCanvas.height * k) / 2 + mapPanY * dpr, dpr, rect };
+}
 function drawFullMap() {
   const cv = $('fullcanvas'), ctx = cv.getContext('2d');
   const rect = cv.getBoundingClientRect(), Wd = Math.max(400, Math.floor(rect.width * (window.devicePixelRatio||1))), H = Math.max(300, Math.floor(rect.height * (window.devicePixelRatio||1)));
@@ -3754,6 +3913,11 @@ function drawFullMap() {
   getMarks().forEach(mk => {
     const p = toC(mk.x, mk.z), m = LOT_MARK[mk.type];
     if (m) markOnMap(ctx, p[0], p[1], m[0], m[1]);
+  });
+  mapMarks.forEach(mk => {
+    const p = toC(mk.x, mk.z);
+    ctx.beginPath(); ctx.arc(p[0], p[1], 5 / Math.max(0.5, mapZoom), 0, Math.PI * 2);
+    ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2 / Math.max(0.5, mapZoom); ctx.strokeStyle = '#000'; ctx.stroke();
   });
   HOMES.forEach((info, key) => {
     const h = houseList().find(q => hkey(q) === key);
@@ -3923,11 +4087,30 @@ function setMapOpen(v) {
     drawFullMap();
   }
 }
-function setSettingsOpen(v) {
-  settingsOpen = v;
-  $('settings').classList.toggle('hidden', !v);
+let pauseOpen = false, settingsPanelOpen = false;
+function setPause(v) {
+  pauseOpen = v;
+  $('pause').classList.toggle('hidden', !v || settingsPanelOpen);
+  settingsOpen = v || settingsPanelOpen;
   if (v && document.pointerLockElement) document.exitPointerLock();
 }
+function setSettingsOpen(v) {
+  settingsPanelOpen = v;
+  $('settings').classList.toggle('hidden', !v);
+  if (v) $('pause').classList.add('hidden');
+  else if (pauseOpen) $('pause').classList.remove('hidden');
+  settingsOpen = v || pauseOpen;
+  if (v && document.pointerLockElement) document.exitPointerLock();
+}
+$('pause-resume').addEventListener('click', () => { setPause(false); document.body.requestPointerLock?.(); });
+$('pause-settings').addEventListener('click', () => setSettingsOpen(true));
+$('pause-menu').addEventListener('click', () => { try { saveGame(); } catch (e) {} location.reload(); });
+$('snd').addEventListener('change', () => { try { if (!ambience || !ambience.ctx) return; if ($('snd').value === 'off') ambience.ctx.suspend(); else ambience.ctx.resume(); } catch (e) {} });
+setInterval(() => {
+  if (!settingsPanelOpen) return;
+  $('set-fps').textContent = ($('fps').textContent || '').replace('FPS', '').trim() || '—';
+  try { const m = performance.memory; $('set-mem').textContent = m ? Math.round(m.usedJSHeapSize / 1048576) + ' МБ (лимит ' + Math.round(m.jsHeapSizeLimit / 1048576) + ' МБ)' : 'недоступно в этом браузере'; } catch (e) { $('set-mem').textContent = '—'; }
+}, 500);
 
 // ===================== ЗВУКОВАЯ АТМОСФЕРА =====================
 // Процедурный звук: низкий гул, далёкий ветер и редкие гулкие отражения.
@@ -4132,17 +4315,6 @@ function updateWorldSounds(dt) {
     const d = Math.hypot(c.x - pl.x, c.z - pl.z);
     if (d < 14) { c._gT = (c._gT || 0) - dt; if (c._gT <= 0) { c._gT = 2.5 + Math.random() * 2.5; sfxGrowl(1 - d / 14); } }
     else c._gT = 0;
-  }
-  // аттракционы: стук сиденья и скрип рядом с горками, пиратским кораблём и каруселью
-  if (vehicle && ['ride', 'cart', 'pirate', 'seat'].includes(vehicle.type)) {
-    WS.rideT -= dt;
-    if (WS.rideT <= 0) { WS.rideT = 0.22; sfxNoise(0.15, 0.12, 900, 'bandpass', 1.5); }
-  }
-  let fd = Infinity;
-  loaded.forEach(LG => { if (LG.funObj || LG.carousel) fd = Math.min(fd, Math.hypot(LG.i * LOT + 60 - pl.x, LG.j * LOT + 60 - pl.z)); });
-  if (fd < 70) {
-    WS.creakT -= dt;
-    if (WS.creakT <= 0) { WS.creakT = 1.4 + Math.random(); sfxTone(170, 120, 0.5, 'triangle', 0.03 + 0.04 * (1 - fd / 70)); }
   }
   // вода: всплеск при входе и плеск при плавании
   if (pl.swim && !WS.swim) sfxNoise(0.45, 0.3, 900, 'bandpass', 0.8);
@@ -4414,6 +4586,8 @@ function frame(now) {
       // камера в машине: выше и чуть сзади, как от третьего лица
       const hd = vehicle.c.heading;
       camera.position.set(pl.x + Math.sin(hd) * 1.4, pl.y + EYE + 0.9, pl.z + Math.cos(hd) * 1.4);
+    } else if (vehicle && vehicle.type === 'pirate') {
+      camera.position.set(pl.x, pl.y + EYE, pl.z);
     } else if (vehicle && vehicle.type === 'wheel') {
       // в кабинке колеса: камера выше и сбоку, как от третьего лица
       camera.position.set(pl.x + 1.4, pl.y + EYE + 0.9, pl.z);
@@ -4767,7 +4941,7 @@ function initRenderer() {
   const gt = makeMatTex('grass');
   gt.repeat.set(0.12, 0.12);
   matGround = new THREE.MeshLambertMaterial({ color: 0x6f8f3e, map: gt, fog: true, side: THREE.DoubleSide });
-  matWater = new THREE.MeshLambertMaterial({ color: 0x1c3544, fog: true });
+  matWater = new THREE.MeshPhongMaterial({ color: 0x1d5f7d, specular: 0x9fd8ff, shininess: 80, transparent: true, opacity: 0.9, fog: true });
   matWater.onBeforeCompile = sh => {
     sh.uniforms.uTime = { value: 0 };
     matWater.userData.u = sh.uniforms.uTime;
@@ -4870,7 +5044,12 @@ window.addEventListener('keydown', e => {
   if (document.activeElement === $('chat-input') || document.activeElement === $('player-name')) return;
   if (!scene) return;
   keys.add(e.code);
-  if (e.code === 'Escape') { setSettingsOpen(!settingsOpen); return; }
+  if (e.code === 'Escape') {
+    if (settingsPanelOpen) setSettingsOpen(false);
+    else if (pauseOpen) setPause(false);
+    else if (state.started && !state.dead && !state.won) setPause(true);
+    return;
+  }
   if (e.code === 'KeyS' && state.started && !state.dead && !state.won) { e.preventDefault(); saveGame(); return; }
   if (e.code === 'KeyM' && state.started && !state.dead && !state.won) { setMapOpen(!mapOpen); return; }
   if (e.code === 'KeyH' && state.started && !state.dead && vehicle && vehicle.type === 'car') { sfxHorn(); return; }
@@ -4948,6 +5127,23 @@ let mapDrag=null;
 $('fullcanvas').addEventListener('pointerdown',e=>{mapDrag={x:e.clientX,y:e.clientY,px:mapPanX,py:mapPanY};$('fullcanvas').setPointerCapture(e.pointerId);$('fullcanvas').style.cursor='grabbing';});
 $('fullcanvas').addEventListener('pointermove',e=>{if(!mapDrag)return;mapPanX=mapDrag.px+e.clientX-mapDrag.x;mapPanY=mapDrag.py+e.clientY-mapDrag.y;drawFullMap();});
 $('fullcanvas').addEventListener('pointerup',()=>{mapDrag=null;$('fullcanvas').style.cursor='grab';});
+let mapDown = null;
+$('fullcanvas').addEventListener('pointerdown', e => { mapDown = { x: e.clientX, y: e.clientY }; });
+$('fullcanvas').addEventListener('click', e => {
+  if (!mapCanvas || !mapDown || Math.hypot(e.clientX - mapDown.x, e.clientY - mapDown.y) > 5) return;
+  const X = mapXform(), cx = e.clientX - X.rect.left, cy = e.clientY - X.rect.top;
+  // клик рядом с существующей меткой — убрать её
+  const hit = mapMarks.findIndex(m => {
+    const mx = ((m.x - mapMinX) / MAP_M) * X.k + X.ox, my = ((m.z - mapMinZ) / MAP_M) * X.k + X.oy;
+    return Math.hypot(mx / X.dpr - cx, my / X.dpr - cy) < 14;
+  });
+  if (hit >= 0) mapMarks.splice(hit, 1);
+  else {
+    const mpx = ((cx * X.dpr) - X.ox) / X.k, mpy = ((cy * X.dpr) - X.oy) / X.k;
+    mapMarks.push({ x: mapMinX + mpx * MAP_M, z: mapMinZ + mpy * MAP_M });
+  }
+  saveMapMarks(); drawFullMap();
+});
 window.addEventListener('resize',()=>{if(mapOpen)drawFullMap();});
 $('fullmap').addEventListener('click',e=>{if(e.target.id==='fullmap')setMapOpen(false);});
 $('start-btn').addEventListener('click', () => {
