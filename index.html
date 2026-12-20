@@ -1687,8 +1687,7 @@ function benchAt(LG, x0, x1, z0, z1) {
 }
 // уличный фонарь: столб, основание и корпус головки; сама лампа — шар на LG.lamps
 function addStreetLamp(LG, x, z, dx = 1, dz = 0) {
-  addDecor(LG, x - 0.07, x + 0.07, 0, 4.9, z - 0.07, z + 0.07, DT.metal);
-  addDecor(LG, x - 0.2, x + 0.2, 0, 0.12, z - 0.2, z + 0.2, DT.metal);
+  // столб убран: остаются кронштейн, плафон и лампочка
   const ex = x + dx * 1.1, ez = z + dz * 1.1;
   addDecor(LG, Math.min(x, ex) - 0.04, Math.max(x, ex) + 0.04, 4.84, 4.94, Math.min(z, ez) - 0.04, Math.max(z, ez) + 0.04, DT.metal);
   addDecor(LG, ex - 0.22, ex + 0.22, 4.8, 5.02, ez - 0.16, ez + 0.16, DT.metal);
@@ -2782,14 +2781,30 @@ function busMesh(col) {
   const g = new THREE.Group();
   const mat = c => new THREE.MeshLambertMaterial({ color: new THREE.Color(c[0], c[1], c[2]), fog: true });
   const add = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(x, y, z); g.add(m); return m; };
-  add(new THREE.BoxGeometry(2.5, 2.6, 8.4), col, 0, 1.5, 0);
-  add(new THREE.BoxGeometry(2.52, 0.9, 6.6), [0.12, 0.14, 0.18], 0, 2.1, 0);
-  add(new THREE.BoxGeometry(2.55, 0.12, 8.5), [0.9, 0.9, 0.9], 0, 2.9, 0);
-  add(new THREE.BoxGeometry(2.4, 0.3, 0.1), [0.12, 0.14, 0.18], 0, 2.7, -4.22);
-  add(new THREE.BoxGeometry(0.1, 0.5, 0.9), [0.1, 0.1, 0.1], 0, 0.8, 4.2);
-  for (const [x, z] of [[-1.1, -2.6], [1.1, -2.6], [-1.1, 2.6], [1.1, 2.6]]) {
-    const w = add(new THREE.CylinderGeometry(0.5, 0.5, 0.3, 10), [0.05, 0.05, 0.05], x, 0.5, z);
+  const yellow = [0.95, 0.72, 0.12], white = [0.92, 0.92, 0.9], glass = [0.1, 0.13, 0.17], black = [0.08, 0.08, 0.08], chrome = [0.7, 0.72, 0.75];
+  add(new THREE.BoxGeometry(2.5, 1.7, 8.2), yellow, 0, 1.1, 0);
+  add(new THREE.BoxGeometry(2.46, 0.9, 8.0), yellow, 0, 2.5, 0);
+  add(new THREE.BoxGeometry(2.3, 0.12, 7.6), white, 0, 3.0, 0);
+  add(new THREE.BoxGeometry(1.2, 0.3, 2.4), [0.6, 0.62, 0.65], 0, 3.2, 0.5);
+  add(new THREE.BoxGeometry(2.52, 0.22, 8.1), black, 0, 0.45, 0);
+  for (const sx of [-1, 1]) for (let n = 0; n < 5; n++) add(new THREE.BoxGeometry(0.04, 0.75, 1.2), glass, sx * 1.27, 2.5, -2.6 + n * 1.3);
+  add(new THREE.BoxGeometry(0.04, 1.9, 0.95), glass, 1.27, 1.2, -2.7);
+  add(new THREE.BoxGeometry(2.2, 1.1, 0.05), glass, 0, 2.4, -4.12);
+  add(new THREE.BoxGeometry(2.4, 0.7, 0.2), yellow, 0, 1.0, -4.2);
+  add(new THREE.BoxGeometry(1.8, 0.4, 0.05), black, 0, 0.85, -4.32);
+  for (const sx of [-0.85, 0.85]) add(new THREE.BoxGeometry(0.4, 0.22, 0.06), [1, 0.97, 0.8], sx, 1.5, -4.27);
+  add(new THREE.BoxGeometry(2.5, 0.22, 0.25), chrome, 0, 0.45, -4.3);
+  add(new THREE.BoxGeometry(2.4, 1.6, 0.1), yellow, 0, 1.1, 4.12);
+  add(new THREE.BoxGeometry(2.2, 0.9, 0.05), glass, 0, 2.4, 4.16);
+  for (const sx of [-0.9, 0.9]) add(new THREE.BoxGeometry(0.3, 0.2, 0.06), [0.85, 0.1, 0.1], sx, 1.4, 4.17);
+  add(new THREE.BoxGeometry(2.5, 0.25, 0.25), chrome, 0, 0.45, 4.3);
+  add(new THREE.BoxGeometry(1.6, 0.25, 0.05), [0.9, 0.5, 0.1], 0, 3.2, -4.0);
+  for (const sx of [-1.45, 1.45]) add(new THREE.BoxGeometry(0.08, 0.5, 0.3), black, sx, 2.6, -3.6);
+  for (const [x, z] of [[-1.2, -2.7], [1.2, -2.7], [-1.2, 2.7], [1.2, 2.7]]) {
+    const w = add(new THREE.CylinderGeometry(0.5, 0.5, 0.36, 12), black, x, 0.5, z);
     w.rotation.z = Math.PI / 2;
+    const hub = add(new THREE.CylinderGeometry(0.24, 0.24, 0.38, 8), chrome, x, 0.5, z);
+    hub.rotation.z = Math.PI / 2;
   }
   return g;
 }
@@ -2846,6 +2861,7 @@ function carMesh(col, bus) {
 }
 function carSolid(c) {
   const s = Math.abs(Math.sin(c.yaw)), co = Math.abs(Math.cos(c.yaw));
+  if (c.bus) { const ex = co * 1.45 + s * 4.5, ez = s * 1.45 + co * 4.5; return { x0: c.x - ex, x1: c.x + ex, y0: 0, y1: 3.2, z0: c.z - ez, z1: c.z + ez }; }
   const ex = (co * 0.95 + s * 2.1) * CAR_S, ez = (s * 0.95 + co * 2.1) * CAR_S;
   return { x0: c.x - ex, x1: c.x + ex, y0: 0, y1: 1.2, z0: c.z - ez, z1: c.z + ez };
 }
@@ -2855,7 +2871,7 @@ const carState = carEnt;
 function spawnCar(spec) {
   if (carEnt.has(spec.id)) return;
   if (!pointInPoly(spec.x, spec.z)) return;
-  const c = { id: spec.id, x: spec.x, z: spec.z, yaw: spec.yaw, heading: spec.yaw, speed: 0, col: spec.col };
+  const c = { id: spec.id, x: spec.x, z: spec.z, yaw: spec.yaw, heading: spec.yaw, speed: 0, col: spec.col, bus: !!spec.bus };
   c.mesh = carMesh(spec.col, spec.bus);
   c.mesh.position.set(c.x, 0, c.z);
   c.mesh.rotation.y = c.yaw;
@@ -2875,10 +2891,11 @@ function allSolids(lots) {
 let vehicle = null;
 const tmpV = new THREE.Vector3();
 function nearestCar() {
-  let best = null, bd = 2.8;
+  let best = null, bd = 99;
   carEnt.forEach(c => {
     const d = Math.hypot(c.x - pl.x, c.z - pl.z);
-    if (d < bd) { bd = d; best = c; }
+    const lim = c.bus ? 5.5 : 2.8;
+    if (d < lim && d < bd) { bd = d; best = c; }
   });
   return best;
 }
@@ -3769,9 +3786,11 @@ function animateFun(dt) {
     if (LG.carousel) { LG.carousel.spin += 0.35 * dt; LG.carousel.grp.rotation.y = LG.carousel.spin; }
     const F = LG.funObj; if (!F) return;
     const ps = F.ps;
-    ps.amp = Math.min(0.95, ps.amp + dt * 0.06);
-    ps.clock += dt;
-    ps.t = ps.amp * Math.sin(ps.clock * 0.9);
+    ps.time = (ps.time || 0) + dt;
+    const pump = Math.min(1, ps.time / 60) * 1.5 * (ps.w >= 0 ? 1 : -1);
+    ps.w += (-1.63 * Math.sin(ps.t) + pump - 0.02 * ps.w) * dt;
+    ps.t += ps.w * dt;
+    if (Math.abs(ps.t) > 1.45) { ps.t = Math.sign(ps.t) * 1.45; ps.w *= -0.5; }
     F.pivot.rotation.x = ps.t;
     const now = performance.now() * 0.00004;
     F.carts.forEach((m, k) => {
@@ -4478,9 +4497,23 @@ function ensureRain() {
   WX.pts.visible = false;
   scene.add(WX.pts);
 }
+function rainCovered(p) {
+  let c = false;
+  loaded.forEach(LG => {
+    if (c) return;
+    if (Math.abs(LG.i * LOT + 60 - p.x) > 90 || Math.abs(LG.j * LOT + 60 - p.z) > 90) return;
+    for (const sl of LG.solids) {
+      if (sl.y1 - sl.y0 <= 0.6 && sl.y0 > p.y + 0.8 && sl.y0 < p.y + 22 && sl.x1 - sl.x0 >= 2 && sl.z1 - sl.z0 >= 2 &&
+          p.x >= sl.x0 && p.x <= sl.x1 && p.z >= sl.z0 && p.z <= sl.z1) { c = true; return; }
+    }
+  });
+  return c;
+}
 function updateRain(dt, p) {
   ensureRain();
-  WX.pts.visible = WX.rain > 0.02;
+  WX.covT = (WX.covT || 0) - dt;
+  if (WX.covT <= 0) { WX.covT = 0.3; WX.cov = rainCovered(p); }
+  WX.pts.visible = WX.rain > 0.02 && !WX.cov;
   if (!WX.pts.visible) return;
   WX.pts.position.set(p.x, p.y - 1.5, p.z);
   WX.pts.material.opacity = 0.42 * WX.rain;
@@ -5150,37 +5183,4 @@ $('start-btn').addEventListener('click', () => {
   startAmbience();
   state.started=true;$('loading').classList.add('hidden');$('hud').classList.remove('hidden');$('main-menu').classList.add('hidden');$('chat-box').classList.toggle('hidden',selectedMode!=='online');updateHud();if(selectedMode==='online')connectOnline();document.body.requestPointerLock?.();
 });
-$('offline-mode').addEventListener('click',()=>{selectedMode='offline';$('offline-mode').classList.add('selected');$('online-mode').classList.remove('selected');$('server-info').classList.add('hidden');});
-$('online-mode').addEventListener('click',()=>{selectedMode='online';$('online-mode').classList.add('selected');$('offline-mode').classList.remove('selected');$('server-info').classList.remove('hidden');});
-async function beginGame(continuing){
- startAmbience();
- playerName=($('player-name').value.trim()||'Игрок').slice(0,18);
- $('main-menu').classList.add('hidden');$('loading').classList.remove('hidden');
- await startLoading();
- if(continuing)loadSavedGame();
- $('loading').classList.add('hidden');$('hud').classList.remove('hidden');$('chat-box').classList.toggle('hidden',selectedMode!=='online');
- state.started=true;updateHud();if(selectedMode==='online')connectOnline();document.body.requestPointerLock?.();
-}
-$('play-btn').addEventListener('click',()=>beginGame(false));
-$('continue-btn').addEventListener('click',()=>beginGame(true));
-$('chat-form').addEventListener('submit',e=>{e.preventDefault();const msg=$('chat-input').value.trim();if(!msg)return;$('chat-input').value='';addChat(playerName,msg);if(mqttClient&&mqttClient.connected&&window._murinoNet)mqttClient.publish(window._murinoNet.topic,JSON.stringify({type:'chat',id:window._murinoNet.clientId,name:playerName,text:msg.slice(0,180)}));});
-$('restart').addEventListener('click', () => { respawnMorning(); document.body.requestPointerLock?.(); });
-$('win-restart').addEventListener('click', () => { resetGame(); document.body.requestPointerLock?.(); });
-$('close-settings').addEventListener('click', () => setSettingsOpen(false));
-$('dist').addEventListener('input', () => { $('dist-val').textContent = $('dist').value + ' м'; });
-$('apply').addEventListener('click', () => {
-  settings.dist = Number($('dist').value);
-  settings.quality = $('quality').value;
-  applySettings();
-  setSettingsOpen(false);
-});
-$('dist').value = settings.dist;
-$('dist-val').textContent = settings.dist + ' м';
-$('quality').value = settings.quality;
-
-requestAnimationFrame(frame);
-try { if(localStorage.getItem(SAVE_KEY)) $('continue-btn').classList.remove('hidden'); } catch(e) {}
-})();
-</script>
-</body>
-</html>
+$('offline-mode').addEventListener('click',()=>{selectedMode='offline';$('o
