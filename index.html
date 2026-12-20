@@ -5183,4 +5183,37 @@ $('start-btn').addEventListener('click', () => {
   startAmbience();
   state.started=true;$('loading').classList.add('hidden');$('hud').classList.remove('hidden');$('main-menu').classList.add('hidden');$('chat-box').classList.toggle('hidden',selectedMode!=='online');updateHud();if(selectedMode==='online')connectOnline();document.body.requestPointerLock?.();
 });
-$('offline-mode').addEventListener('click',()=>{selectedMode='offline';$('o
+$('offline-mode').addEventListener('click',()=>{selectedMode='offline';$('offline-mode').classList.add('selected');$('online-mode').classList.remove('selected');$('server-info').classList.add('hidden');});
+$('online-mode').addEventListener('click',()=>{selectedMode='online';$('online-mode').classList.add('selected');$('offline-mode').classList.remove('selected');$('server-info').classList.remove('hidden');});
+async function beginGame(continuing){
+ startAmbience();
+ playerName=($('player-name').value.trim()||'Игрок').slice(0,18);
+ $('main-menu').classList.add('hidden');$('loading').classList.remove('hidden');
+ await startLoading();
+ if(continuing)loadSavedGame();
+ $('loading').classList.add('hidden');$('hud').classList.remove('hidden');$('chat-box').classList.toggle('hidden',selectedMode!=='online');
+ state.started=true;updateHud();if(selectedMode==='online')connectOnline();document.body.requestPointerLock?.();
+}
+$('play-btn').addEventListener('click',()=>beginGame(false));
+$('continue-btn').addEventListener('click',()=>beginGame(true));
+$('chat-form').addEventListener('submit',e=>{e.preventDefault();const msg=$('chat-input').value.trim();if(!msg)return;$('chat-input').value='';addChat(playerName,msg);if(mqttClient&&mqttClient.connected&&window._murinoNet)mqttClient.publish(window._murinoNet.topic,JSON.stringify({type:'chat',id:window._murinoNet.clientId,name:playerName,text:msg.slice(0,180)}));});
+$('restart').addEventListener('click', () => { respawnMorning(); document.body.requestPointerLock?.(); });
+$('win-restart').addEventListener('click', () => { resetGame(); document.body.requestPointerLock?.(); });
+$('close-settings').addEventListener('click', () => setSettingsOpen(false));
+$('dist').addEventListener('input', () => { $('dist-val').textContent = $('dist').value + ' м'; });
+$('apply').addEventListener('click', () => {
+  settings.dist = Number($('dist').value);
+  settings.quality = $('quality').value;
+  applySettings();
+  setSettingsOpen(false);
+});
+$('dist').value = settings.dist;
+$('dist-val').textContent = settings.dist + ' м';
+$('quality').value = settings.quality;
+
+requestAnimationFrame(frame);
+try { if(localStorage.getItem(SAVE_KEY)) $('continue-btn').classList.remove('hidden'); } catch(e) {}
+})();
+</script>
+</body>
+</html>
